@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_macro_msgreport",
+  "source_file": "MsgReport.sas",
+  "source_blob_sha": "70858bdaa32074b4906e5115bcfe950acd5db5a7",
+  "source_commit": "a298a1ff6c6b5758e7f827d108d6c48eab0b318a",
+  "notes": "MsgReport unchanged, called with one message."
+}

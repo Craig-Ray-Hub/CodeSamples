@@ -1,0 +1,50 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          %macro MsgReport(msg=);
+5          /**********************************************************************************
+6           Macro Name:  MsgReport.sas
+7           Programmer:  CKR
+8           Created:     5/3/2022
+9
+10          Macro purpose:	Creates and prints a dataset that contains a single message.
+11
+12          Parameter:  msg: text string -- the only variable on the one obs dataset that will be printed.
+13
+14          Usage:  Diagnostic programs reporting on discrepancies, for instance "No Discrepancies Found.
+15                  Can be used in conjuction with the %nobs macro, reporting on the number of observations
+16         ***********************************************************************************/
+17
+18           data __Report;
+19             msg="%quote(&msg)";
+20         	output;
+21         	stop;
+22           run;
+23           proc print data=__Report noobs;
+24           run;
+25
+26           proc datasets library=work noprint;
+27             delete __Report;
+28           run;
+29
+30         %mend MsgReport;
+31
+32         %MsgReport(msg=No Discrepancies Found)
+NOTE: DATA WORK.__REPORT
+
+
+NOTE: The data set WORK.__REPORT has 1 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=WORK.__REPORT
+
+
+NOTE: There were 1 observations read from the data set WORK.__REPORT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC DATASETS library=WORK
+
+NOTE: Deleting WORK.__REPORT (memtype=DATA).

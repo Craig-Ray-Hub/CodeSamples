@@ -1,0 +1,60 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          %macro VarExists(data=,var=);
+5            /******************************************************************
+6            /* THIS MACRO DETERMINES THE VARIABLE &VAR IN DATASET &DATA EXISTS.
+7            /* THE MARCO SETS GLOBAL &VAREXISTS=1 IF IT EXISTS, 0 OTHERWISE.
+8            /******************************************************************/
+9            %global VarExists;
+10           %local dsid varnum;
+11           %let dsid=%sysfunc(open(&data));
+12           %let varnum=%sysfunc(varnum(&dsid,&var));
+13           %if &varnum^=0 %then %let VarExists=1;
+14           %else %let VarExists=0;
+15           %if &dsid>0 %then %let rc=%sysfunc(close(&dsid));
+16         %mend VarExists;
+17
+18         %macro vartype(data=,var=);
+19           /******************************************************************
+20           /* THIS MACRO DETERMINES THE VARIABLE TYPE OF PARAMETER &VAR
+21           /* FROM DATASET &DATA.
+22           /* THE VARIABLE TYPE IS RETURNED IN GLOBAL MACRO VARIABLE &VARTYPE.
+23           /* VALUES OF &VARTYPE = C OR N (FOR CHARACTER OR NUMERIC)
+24           /******************************************************************/
+25           %global vartype;
+26           %local dsid varnum;
+27           %let dsid=%sysfunc(open(&data));
+28           %let varnum=%sysfunc(varnum(&dsid,&var));
+29           %let vartype=%sysfunc(vartype(&dsid,&varnum));
+30           %if &dsid>0 %then %let rc=%sysfunc(close(&dsid));
+31         %mend vartype;
+32
+33         %macro varlen(data=,var=);
+34           /******************************************************************
+35           /* THIS MACRO DETERMINES THE VARIABLE LENGTH OF PARAMETER &VAR
+36           /* FROM DATASET &DATA.
+37           /* THE VARIABLE LENTGH IS RETURNED IN GLOBAL MACRO VARIABLE &VARTYPE.
+38           /* VALUES OF &VARLEN
+39           /******************************************************************/
+40           %global varlen;
+41           %local dsid varnum;
+42           %let dsid=%sysfunc(open(&data));
+43           %let varnum=%sysfunc(varnum(&dsid,&var));
+44           %let varlen=%sysfunc(varlen(&dsid,&varnum));
+45           %if &dsid>0 %then %let rc=%sysfunc(close(&dsid));
+46         %mend varlen;
+47
+48         %VarExists(data=sashelp.class,var=Height)
+49         %put HEIGHT_EXISTS=&VarExists;
+50         %VarExists(data=sashelp.class,var=Bogus)
+51         %put BOGUS_EXISTS=&VarExists;
+52         %vartype(data=sashelp.class,var=Name)
+53         %put NAME_TYPE=&vartype;
+54         %varlen(data=sashelp.class,var=Name)
+55         %put NAME_LEN=&varlen;
+HEIGHT_EXISTS=1
+BOGUS_EXISTS=0
+NAME_TYPE=C
+NAME_LEN=8

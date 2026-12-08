@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_macro_varexists",
+  "source_file": "VarExists.sas",
+  "source_blob_sha": "12a4ff5cdc7fb0f112b60f53d9eef16f564385b1",
+  "source_commit": "a298a1ff6c6b5758e7f827d108d6c48eab0b318a",
+  "notes": "VarExists, vartype and varlen definitions unchanged, called on sashelp.class."
+}

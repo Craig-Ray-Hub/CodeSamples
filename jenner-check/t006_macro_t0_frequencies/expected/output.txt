@@ -1,0 +1,19 @@
+                                                   The Jenner System               03:49 Tuesday, December 8, 2026     1
+
+                                                   cert_
+                                           file     cat     COUNT    PERCENT
+
+                                             1      11        2        25.0
+                                             1      12        1        12.5
+                                             1      21        1        12.5
+                                             2      11        1        12.5
+                                             2      21        2        25.0
+                                             2      22        1        12.5
+
+
+                                                   The Jenner System               03:49 Tuesday, December 8, 2026     2
+
+                                 _NAME_    _111    _112    _121    _211    _221    _222
+
+                                 COUNT       2       1       1       1       2       1
+
