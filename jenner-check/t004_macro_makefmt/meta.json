@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_macro_makefmt",
+  "source_file": "makefmt.sas",
+  "source_blob_sha": "ec5a0df2b0b704ae564af169731767564ae4e656",
+  "source_commit": "a298a1ff6c6b5758e7f827d108d6c48eab0b318a",
+  "notes": "makefmt unchanged; small inline lookup dataset builds a character format with an OTHER label."
+}

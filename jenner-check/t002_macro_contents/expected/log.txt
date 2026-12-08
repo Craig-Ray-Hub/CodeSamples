@@ -1,0 +1,84 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          %macro nobs(data=,MacVar=nobs,PrintToLog=Y);
+5            /* MACRO RETURNS THE NUMBER OF OBSERVATIONS IN &DATA AS A GLOBAL MACRO VARIABLE. */
+6            /* RETURNED MACRO VARIABLE NAME IS A PARAMETER.                                  */
+7            %global &Macvar;
+8            data _null_;
+9              if 0 then set &data nobs=nobs;
+10             call symput("&MacVar",put(nobs,9.));
+11         	stop;
+12           run;
+13
+14           %if &PrintToLog=Y %then
+15           %do;
+16             %put %str( );
+17             %put ***************************************************;
+18         	%put Number of Observations in &data = &&&MacVar;
+19             %put ***************************************************;
+20             %put %str( );
+21           %end;
+22         %mend nobs;
+23
+24         %macro Contents(data=);
+25           /******************************************************************
+26           /* THIS MACRO READS THE CONTENTS OF A SAS DATASET (&DATA) AND PRODUCES
+27           /* A SERIES OF GLOBAL MACRO VARIABLES FOR EACH VARIABLE (__VAR1-__VARN),
+28           /* ALONG WITH __VARTYPE1-__VARTYPEN ('C' or 'N')
+29           /* AND __numVar.
+30           /******************************************************************/
+31           %local i;
+32
+33           proc contents data=&data out=__Contents noprint;
+34           run;
+35
+36           %nobs(data=__Contents)
+37
+38           %global __numVar;
+39           %let __numVar=&nobs;
+40           %do i=1 %to &nobs;
+41             %global __Var&i __VarType&i;
+42           %end;
+43
+44           data _null_;
+45             set __Contents;
+46             call symput("__Var"||left(trim(put(_n_,4.))),name);
+47
+48             /* DATA TYPE, 1=NUMERIC, 2=CHARACTER */
+49             if type=1 then Suffix='N';
+50             else Suffix='C';
+51             call symput("__VarType"||left(trim(put(_n_,4.))),Suffix);
+52           run;
+53
+54         %mend Contents;
+55
+56         %Contents(data=sashelp.class)
+NOTE: PROC CONTENTS data=SASHELP.CLASS
+
+NOTE: The data set WORK.__CONTENTS has 5 observations and 41 variables.
+NOTE: DATA _null_
+
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+
+***************************************************
+Number of Observations in __Contents =         5
+***************************************************
+
+NOTE: DATA _null_
+
+
+NOTE: There were 5 observations read from the data set WORK.__CONTENTS.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+57         %put NUMVAR=&__numVar;
+58         %put FIRST=&__Var1 TYPE=&__VarType1;
+59         %put LAST=&__Var5 TYPE=&__VarType5;
+NUMVAR=5
+FIRST=Age                              TYPE=N
+LAST=Weight                           TYPE=N

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_contents",
+  "source_file": "Contents.sas",
+  "source_blob_sha": "b2f5b574373dd8adad24679dca9aa2b148eea34d",
+  "source_commit": "a298a1ff6c6b5758e7f827d108d6c48eab0b318a",
+  "notes": "Caller for Contents on sashelp.class; nobs.sas included because Contents calls %nobs."
+}

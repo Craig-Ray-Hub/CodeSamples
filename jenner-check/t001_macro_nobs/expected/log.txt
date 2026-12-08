@@ -1,0 +1,48 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          %macro nobs(data=,MacVar=nobs,PrintToLog=Y);
+5            /* MACRO RETURNS THE NUMBER OF OBSERVATIONS IN &DATA AS A GLOBAL MACRO VARIABLE. */
+6            /* RETURNED MACRO VARIABLE NAME IS A PARAMETER.                                  */
+7            %global &Macvar;
+8            data _null_;
+9              if 0 then set &data nobs=nobs;
+10             call symput("&MacVar",put(nobs,9.));
+11         	stop;
+12           run;
+13
+14           %if &PrintToLog=Y %then
+15           %do;
+16             %put %str( );
+17             %put ***************************************************;
+18         	%put Number of Observations in &data = &&&MacVar;
+19             %put ***************************************************;
+20             %put %str( );
+21           %end;
+22         %mend nobs;
+23
+24         %nobs(data=sashelp.class)
+NOTE: DATA _null_
+
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+25         %put NOBS=&nobs;
+26         %nobs(data=sashelp.cars,MacVar=ncars,PrintToLog=N)
+
+***************************************************
+Number of Observations in sashelp.class =        19
+***************************************************
+
+NOBS=       19
+NOTE: DATA _null_
+
+NOTE: SASHELP.CARS is a stand-in: its values are generated, not the documented 2004 model-year data.
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+27         %put NCARS=&ncars;
+NCARS=      428

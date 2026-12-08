@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_macro_t0_frequencies",
+  "source_file": "T0_Frequencies.sas",
+  "source_blob_sha": "ae4f136a192a023fb8dd6adebd13bb27733180be",
+  "source_commit": "a298a1ff6c6b5758e7f827d108d6c48eab0b318a",
+  "notes": "T0_Frequencies unchanged; inline MD_Report dataset (file, cert_cat) and %let State=MD stand in for the pipeline data."
+}
